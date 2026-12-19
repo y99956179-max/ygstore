@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>莺光 Store</title>
 <link rel="preconnect" href="https://gh-proxy.cn" crossorigin>
@@ -15,11 +15,12 @@
   --font:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{color-scheme:light}
-body{font-family:var(--font);background:var(--bg);color:var(--fg);min-height:100vh;padding:24px 16px calc(96px + env(safe-area-inset-bottom));line-height:1.5;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
+html{color-scheme:light;width:100%;max-width:100%;overflow-x:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);min-height:100vh;width:100%;max-width:100%;overflow-x:hidden;padding:24px 16px calc(96px + env(safe-area-inset-bottom));line-height:1.5;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
 body.lock{overflow:hidden}
-.app{max-width:1040px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:48px}
+img{max-width:100%}
+.app{width:100%;max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:48px;width:100%}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .logo{width:48px;height:48px;border-radius:20px;background:var(--pc);color:var(--on-pc);display:grid;place-items:center;font-size:24px;flex-shrink:0}
 .brand h1{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
@@ -36,16 +37,16 @@ body.lock{overflow:hidden}
 .avatarbtn.on{box-shadow:0 0 0 2px var(--p)}
 .avatarbtn img{width:100%;height:100%;object-fit:cover;display:block}
 .avatarbtn .fallback{font-size:20px;color:var(--fg2)}
-.searchbar{display:none;align-items:center;gap:10px;background:var(--bg2);border-radius:var(--r2);padding:10px 14px;border:1.5px solid transparent;transition:border-color .2s,background .2s;flex:1;min-width:0}
+.searchbar{display:none;align-items:center;gap:10px;background:var(--bg2);border-radius:var(--r2);padding:10px 14px;border:1.5px solid transparent;transition:border-color .2s,background .2s;flex:1;min-width:0;max-width:100%}
 .searchbar:focus-within{border-color:var(--p);background:var(--bg1)}
 .searchbar svg{width:18px;height:18px;color:var(--fg2);flex-shrink:0}
-.searchbar input{flex:1;min-width:0;border:none;background:transparent;font:inherit;font-size:14px;color:var(--fg);outline:none}
+.searchbar input{flex:1;min-width:0;border:none;background:transparent;font:inherit;font-size:16px;color:var(--fg);outline:none}
 .searchbar input::placeholder{color:var(--fg2);opacity:.7}
 .searchclose{border:none;background:transparent;color:var(--fg2);cursor:pointer;font-size:16px;padding:4px 8px;border-radius:50%;-webkit-tap-highlight-color:transparent;flex-shrink:0}
 .searchclose:hover{background:var(--bg3)}
 .top.searching .brand,.top.searching .topactions{display:none}
 .top.searching .searchbar{display:flex}
-.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 4px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 4px;margin-bottom:16px;border-bottom:1px solid var(--line);width:100%}
 .status{font-size:13px;color:var(--fg2);font-weight:500}
 .status strong{color:var(--fg)}
 .spin{display:inline-block;animation:spin 1s linear infinite}
@@ -57,40 +58,41 @@ body.lock{overflow:hidden}
 .tonal{background:var(--sc);color:var(--on-sc)}
 .sm{padding:7px 16px;font-size:13px}
 .btn[disabled]{opacity:.5;pointer-events:none}
-.section{margin-bottom:28px}
+main{width:100%;max-width:100%;overflow-x:hidden}
+.section{margin-bottom:28px;width:100%;max-width:100%}
 .shead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px;margin-bottom:12px}
 .shead h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .shead .cnt{font-size:12px;color:var(--fg2);font-weight:600}
-.hscroll{display:flex;gap:12px;overflow-x:auto;padding:2px 4px 10px;margin:0 -4px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.hscroll{display:flex;gap:12px;overflow-x:auto;width:100%;max-width:100%;padding:2px 4px 10px;margin:0 -4px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .hscroll::-webkit-scrollbar{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card,.fcard,.rcard{background:var(--bg1);cursor:pointer;border:1px solid transparent;transition:transform .35s var(--spring),background .2s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;width:100%;max-width:100%}
+.card,.fcard,.rcard{background:var(--bg1);cursor:pointer;border:1px solid transparent;transition:transform .35s var(--spring),background .2s,box-shadow .35s;-webkit-tap-highlight-color:transparent;min-width:0;max-width:100%}
 .card{border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px;content-visibility:auto}
 .card:hover{transform:translateY(-4px) scale(1.01);background:var(--bg2);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--line)}
 .card:active{transform:scale(.98)}
-.fcard{flex:0 0 252px;scroll-snap-align:start;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fcard{flex:0 0 252px;max-width:78vw;scroll-snap-align:start;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .fcard:hover{background:var(--bg2);transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.07);border-color:var(--line)}
 .fcard:active{transform:scale(.98)}
-.fhead{display:flex;align-items:center;gap:10px}
+.fhead{display:flex;align-items:center;gap:10px;min-width:0}
 .ficon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:19px;font-weight:800;flex-shrink:0;overflow:hidden;position:relative}
-.fname{font-size:15px;font-weight:700;line-height:1.25;word-break:break-word}
+.fname{font-size:15px;font-weight:700;line-height:1.25;word-break:break-word;overflow-wrap:anywhere}
 .fcat{font-size:11px;color:var(--fg2);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fdesc{font-size:12.5px;color:var(--fg2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
-.rcard{flex:0 0 172px;scroll-snap-align:start;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fdesc{font-size:12.5px;color:var(--fg2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px;overflow-wrap:anywhere;word-break:break-word}
+.rcard{flex:0 0 172px;max-width:42vw;scroll-snap-align:start;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .rcard:hover{background:var(--bg2);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.06);border-color:var(--line)}
 .rcard:active{transform:scale(.98)}
 .ricon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:17px;font-weight:800;overflow:hidden;position:relative}
-.rname{font-size:13.5px;font-weight:700;line-height:1.25;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
-.apphead{display:flex;align-items:center;gap:12px}
+.rname{font-size:13.5px;font-weight:700;line-height:1.25;word-break:break-word;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.apphead{display:flex;align-items:center;gap:12px;min-width:0}
 .appicon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:20px;font-weight:800;flex-shrink:0;overflow:hidden;position:relative}
 .appicon img,.ficon img,.ricon img{width:100%;height:100%;object-fit:cover;display:block}
 .appinfo{min-width:0;flex:1}
-.title{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3;word-break:break-word}
+.title{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3;word-break:break-word;overflow-wrap:anywhere}
 .catsub{font-size:11px;color:var(--fg2);font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.desc{font-size:13px;color:var(--fg2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:600;min-height:22px}
+.desc{font-size:13px;color:var(--fg2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px;overflow-wrap:anywhere;word-break:break-word}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:600;min-height:22px;min-width:0}
 .fcard .meta,.rcard .meta{min-height:0}
-.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--r2);background:var(--bg3);font-size:11px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--r2);background:var(--bg3);font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .v{background:var(--pc);color:var(--on-pc)}
 .d{background:var(--sc);color:var(--on-sc)}
 .pre{background:#FFF0C4;color:#6E4F00}
@@ -109,7 +111,7 @@ body.lock{overflow:hidden}
 .pull.ready .arrow{transform:rotate(180deg)}
 .pull .ring{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite;display:none}
 .pull.busy .arrow{display:none}.pull.busy .ring{display:inline-block}
-.navbar{position:fixed;left:0;right:0;bottom:0;z-index:78;background:var(--bg2);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.06)}
+.navbar{position:fixed;left:0;right:0;bottom:0;width:100%;z-index:78;background:var(--bg2);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.06)}
 .navinner{max-width:1040px;margin:0 auto;display:flex;gap:6px}
 .navtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border:none;background:transparent;color:var(--fg2);font:inherit;font-size:11px;font-weight:600;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,transform .2s var(--spring)}
 .navtab:active{transform:scale(.94)}
@@ -117,7 +119,7 @@ body.lock{overflow:hidden}
 .navtab svg{width:22px;height:22px}
 .mesec{padding:0 4px;margin-bottom:22px}
 .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--fg2);text-transform:uppercase;margin-bottom:8px}
-.note{background:var(--pc);color:var(--on-pc);border-radius:20px;padding:16px;font-size:13px;line-height:1.6}
+.note{background:var(--pc);color:var(--on-pc);border-radius:20px;padding:16px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .list{display:flex;flex-direction:column;gap:10px}
 .ci{display:flex;align-items:center;gap:12px;background:var(--bg1);border-radius:18px;padding:12px 14px}
 .ci.jump{text-decoration:none;color:inherit;cursor:pointer;transition:background .2s,transform .2s var(--spring);-webkit-tap-highlight-color:transparent}
@@ -126,7 +128,7 @@ body.lock{overflow:hidden}
 .cicon{width:38px;height:38px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-size:18px;background:var(--bg3)}
 .cinfo{flex:1;min-width:0}
 .clbl{font-size:12px;color:var(--fg2);font-weight:600}
-.cval{font-size:14px;font-weight:700;color:var(--fg);word-break:break-all;font-variant-numeric:tabular-nums}
+.cval{font-size:14px;font-weight:700;color:var(--fg);word-break:break-word;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .carrow{width:32px;height:32px;border-radius:50%;background:var(--bg3);color:var(--fg2);display:grid;place-items:center;font-size:15px;font-weight:700;flex-shrink:0}
 .drow{display:flex;gap:10px;padding:0 4px}
 .drow .btn{flex:1}
@@ -134,7 +136,7 @@ body.lock{overflow:hidden}
 .ghavatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:var(--bg3);display:grid;place-items:center;font-size:20px;overflow:hidden}
 .ghavatar img{width:100%;height:100%;object-fit:cover;display:block}
 .ghinfo{flex:1;min-width:0}
-.ghtitle{font-size:14px;font-weight:700;line-height:1.3;word-break:break-word}
+.ghtitle{font-size:14px;font-weight:700;line-height:1.3;word-break:break-word;overflow-wrap:anywhere}
 .ghsub{font-size:12px;color:var(--fg2);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mscrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s var(--ease);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .mscrim.on{opacity:1;pointer-events:auto}
@@ -142,9 +144,9 @@ body.lock{overflow:hidden}
 .modal.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
 .mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .mtw{min-width:0;flex:1}
-.mtitle{font-size:22px;font-weight:800;letter-spacing:-.02em;word-break:break-word;line-height:1.2}
+.mtitle{font-size:22px;font-weight:800;letter-spacing:-.02em;word-break:break-word;overflow-wrap:anywhere;line-height:1.2}
 .msub{font-size:12px;color:var(--fg2);font-weight:600;margin-top:4px}
-.mdesc{font-size:14px;color:var(--fg2);line-height:1.6}
+.mdesc{font-size:14px;color:var(--fg2);line-height:1.6;overflow-wrap:anywhere;word-break:break-word}
 .mrh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:4px 0 8px;border-bottom:1px solid var(--line);font-size:12px;color:var(--fg2);font-weight:600}
 .mrh .ver{color:var(--fg);font-size:14px;font-weight:800}
 .assets{display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;min-height:0;padding-right:4px;margin-right:-4px}
@@ -152,7 +154,7 @@ body.lock{overflow:hidden}
 .aicon{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--bg3);color:var(--fg2)}
 .aicon.apk{background:var(--pc);color:var(--on-pc)}
 .ainfo{flex:1;min-width:0}
-.aname{font-size:13px;font-weight:700;word-break:break-all;line-height:1.3}
+.aname{font-size:13px;font-weight:700;word-break:break-word;overflow-wrap:anywhere;line-height:1.3}
 .asize{font-size:11px;color:var(--fg2);font-weight:600;margin-top:2px}
 .empty{text-align:center;padding:24px 12px;color:var(--fg2);font-size:13px}
 .mrow{display:flex;gap:10px;padding-top:4px}
@@ -167,18 +169,18 @@ body.lock{overflow:hidden}
 .ghsteps ol{padding-left:18px;margin-top:6px}
 .ghsteps li{margin-bottom:2px}
 .ghcreate{width:100%}
-.ghinput{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg1);font:inherit;font-size:13px;color:var(--fg);outline:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:border-color .2s}
+.ghinput{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg1);font:inherit;font-size:16px;color:var(--fg);outline:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:border-color .2s}
 .ghinput:focus{border-color:var(--p)}
 .gherr{font-size:12px;color:#8C1D18;font-weight:600;min-height:16px;padding:0 4px}
 @media(max-width:600px){
   body{padding:16px 12px calc(88px + env(safe-area-inset-bottom))}
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}
   .brand h1{font-size:24px}
   .logo{width:40px;height:40px;font-size:20px}
   .iconbtn,.avatarbtn{width:44px;height:44px}
   .iconbtn{border-radius:14px}
-  .fcard{flex:0 0 232px}
-  .rcard{flex:0 0 156px}
+  .fcard{flex:0 0 232px;max-width:76vw}
+  .rcard{flex:0 0 156px;max-width:40vw}
   .modal{left:0;right:0;bottom:0;top:auto;width:100%;max-width:100%;max-height:88vh;border-radius:28px 28px 0 0;transform:translateY(100%);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
   .modal.on{transform:translateY(0)}
   .ghmodal{left:0;right:0;bottom:0;top:auto;width:100%;max-width:100%;max-height:88vh;border-radius:28px 28px 0 0;transform:translateY(100%);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -313,12 +315,13 @@ body.lock{overflow:hidden}
 'use strict';
 
 const CFG={
-  ck:'apk_store_v1',
-  rel:4000,relConc:2,relRetry:2,
+  ck:'apk_store_v3',
+  ik:'apk_store_icons_v1',
+  rel:4000,relConc:3,relRetry:2,
   pull:70,
   probe:1800,
   searchQ:'android apk in:name,description',
-  searchLimit:60
+  searchLimit:100
 };
 
 let APPS=[];
@@ -361,7 +364,7 @@ const state={tab:'home',q:''};
 
 const esc=s=>s?String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])):'';
 const escSel=s=>window.CSS&&CSS.escape?CSS.escape(String(s)):String(s).replace(/["\\]/g,'\\$&');
-const size=b=>!b||b<=0?'':b>=1048576?(b/1048576).toFixed(1)+' MB':b>=1024?(b/1024|0)+' KB':b+' B';
+const size=b=>!b||b<=0?'':b>=1073741824?(b/1073741824).toFixed(2)+' GB':b>=1048576?(b/1048576).toFixed(1)+' MB':b>=1024?(b/1024|0)+' KB':b+' B';
 const num=n=>n>=1000?(n/1000).toFixed(1)+'k':''+n;
 const relTime=iso=>{
   if(!iso)return '未知';
@@ -381,22 +384,115 @@ function iconStyle(name){
   return `background:hsl(${h},55%,86%);color:hsl(${h},55%,30%)`;
 }
 function initialOf(name){return ([...name][0]||'?').toUpperCase()}
-function iconTag(p,cls,px){
-  const init=initialOf(p.name).replace(/[^A-Za-z0-9\u4e00-\u9fa5]/g,'?')||'?';
-  const url=`https://github.com/${encodeURIComponent(p.owner)}.png?size=${px||128}`;
-  return `<div class="${cls}" style="${iconStyle(p.name)}"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async" data-fb="${esc(init)}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb||'?'))"></div>`;
+
+/* ============ 图标解析：优先项目自身图标 ============ */
+const iconCache=new Map();
+try{
+  const raw=JSON.parse(localStorage.getItem(CFG.ik)||'[]');
+  if(Array.isArray(raw))raw.forEach(([k,v])=>{if(k&&v&&v.u)iconCache.set(k,v)});
+}catch(e){}
+const iconFailed=new Set();
+let iconSaveTimer=null;
+function saveIconCache(){
+  clearTimeout(iconSaveTimer);
+  iconSaveTimer=setTimeout(()=>{
+    try{
+      const arr=[...iconCache].slice(-500);
+      localStorage.setItem(CFG.ik,JSON.stringify(arr));
+    }catch(e){}
+  },400);
+}
+function getCachedIcon(repo){
+  const v=iconCache.get(repo);
+  if(!v)return null;
+  if(Date.now()-v.t>24*3600e3){iconCache.delete(repo);return null}
+  return v.u;
 }
 
-/* 根据仓库信息推断分类 */
+function iconCandidates(p){
+  const repo=p.fullName||p.repo;
+  const owner=p.owner||repo.split('/')[0];
+  const proxy=`https://gh-proxy.com/https://raw.githubusercontent.com/${repo}/HEAD/`;
+  const paths=[
+    'fastlane/metadata/android/en-US/images/icon.png',
+    'app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',
+    'app/src/main/res/mipmap-xxhdpi/ic_launcher.png',
+    'ic_launcher.png',
+    'icon.png',
+    'logo.png'
+  ];
+  const list=paths.map(path=>proxy+path);
+  list.push(`https://opengraph.githubassets.com/1/${repo}`);
+  list.push(`https://github.com/${encodeURIComponent(owner)}.png?size=128`);
+  return list;
+}
+
+function iconTag(p,cls,px){
+  const init=initialOf(p.name).replace(/[^A-Za-z0-9\u4e00-\u9fa5]/g,'?')||'?';
+  if(iconFailed.has(p.repo)){
+    return `<div class="${cls}" style="${iconStyle(p.name)}">${esc(init)}</div>`;
+  }
+  const cached=getCachedIcon(p.repo);
+  if(cached){
+    return `<div class="${cls}" style="${iconStyle(p.name)}"><img src="${esc(cached)}" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async" data-repo="${esc(p.repo)}" data-fb="${esc(init)}" data-cached="1" onload="__iconOk(this)" onerror="__iconErr(this)"></div>`;
+  }
+  const list=iconCandidates(p);
+  const first=list[0];
+  const rest=list.slice(1).join('|');
+  return `<div class="${cls}" style="${iconStyle(p.name)}"><img src="${esc(first)}" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async" data-repo="${esc(p.repo)}" data-fb="${esc(init)}" data-cands="${esc(rest)}" data-i="0" onload="__iconOk(this)" onerror="__iconErr(this)"></div>`;
+}
+
+window.__iconOk=function(img){
+  const repo=img.dataset.repo;
+  if(!repo)return;
+  const src=img.currentSrc||img.src;
+  if(!src)return;
+  iconCache.set(repo,{u:src,t:Date.now()});
+  saveIconCache();
+};
+
+window.__iconErr=function(img){
+  const repo=img.dataset.repo;
+  if(img.dataset.cached==='1'&&repo){
+    iconCache.delete(repo);
+    saveIconCache();
+    img.dataset.cached='';
+    const list=iconCandidates({repo,fullName:repo,owner:repo.split('/')[0]});
+    img.src=list[0];
+    img.dataset.cands=list.slice(1).join('|');
+    img.dataset.i='0';
+    return;
+  }
+  const cands=(img.dataset.cands||'').split('|').filter(Boolean);
+  const i=+(img.dataset.i||0);
+  if(i<cands.length){
+    img.dataset.i=i+1;
+    img.src=cands[i];
+  }else{
+    if(repo)iconFailed.add(repo);
+    const fb=img.dataset.fb||'?';
+    const parent=img.parentElement;
+    if(parent)parent.textContent=fb;
+  }
+};
+
+/* ============ 分类推断 ============ */
 function inferCategory(r){
-  const topics=(r.topics||[]).join(' ').toLowerCase();
-  const text=((r.name||'')+' '+(r.description||'')+' '+topics).toLowerCase();
-  if(/vpn|proxy|shadowsocks|wireguard|clash|v2ray|trojan|翻墙|代理/.test(text))return '网络';
-  if(/game|roguelike|puzzle|rpg|mmorpg|platformer|游戏/.test(text))return '游戏';
-  if(/f-droid|app store|应用商店|android market/.test(text))return '应用商店';
-  if(/password|vault|keeper|encrypt|crypto|密码|加密|安全/.test(text))return '安全';
-  if(/youtube|video player|music|audio|podcast|stream|影音|播放/.test(text))return '影音';
-  if(/terminal|shell|file manager|cleaner|utility|工具|终端|清理/.test(text))return '工具';
+  const name=(r.name||'').toLowerCase();
+  const topics=(r.topics||[]).map(t=>String(t).toLowerCase()).join(' ');
+  const desc=(r.description||'').toLowerCase();
+  const head=desc.slice(0,80);
+  const strong=`${name} ${topics}`;
+  const weak=`${name} ${topics} ${head}`;
+  const all=`${name} ${topics} ${desc}`;
+
+  if(/termux|terminal|shell|ssh|adb|file manager|cleaner|sd maid|uninstall/.test(strong))return '工具';
+  if(/vpn|proxy|shadowsocks|wireguard|clash|v2ray|trojan|sing-box|mitmproxy|packet|certificate|翻墙|代理|抓包/.test(weak))return '网络';
+  if(/\btv\b|tvbox|iptv|media|video|player|music|audio|podcast|stream|youtube|bilibili|影视|播放器|电视/.test(weak))return '影音';
+  if(/game|roguelike|puzzle|rpg|shooter|platformer|arcade|unciv|chess|minesweeper|游戏/.test(weak))return '游戏';
+  if(/f-droid|fdroid|neo-store|neostore|repo store|f-droid client|应用商店/.test(all))return '应用商店';
+  if(/password|vault|keeper|encrypt|crypto|2fa|authenticator|密码|加密|安全/.test(weak))return '安全';
+  if(/gym|fitness|tracker|utility|tool|editor|manager|工具/.test(weak))return '工具';
   return '其他';
 }
 
@@ -424,6 +520,13 @@ const GH={
     return await r.json();
   }
 };
+
+function apiHeaders(){
+  const h={'Accept':'application/vnd.github+json'};
+  const tk=GH.token();
+  if(tk)h['Authorization']='Bearer '+tk;
+  return h;
+}
 
 function avatarUrl(user){
   if(!user||!user.avatar_url)return '';
@@ -533,13 +636,13 @@ function setCache(){
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(setCache,500)}
 function sortProjs(){projs.sort((a,b)=>catIndex(a.category)-catIndex(b.category)||(b.stars||0)-(a.stars||0))}
 
-/* ============ 搜索 & 加载 ============ */
+/* ============ API ============ */
 async function fetchSerial(list,path,timeout){
   const errs=[];
   for(const fn of list){
     const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);
     try{
-      const r=await fetch(fn(path),{signal:c.signal,headers:{'Accept':'application/vnd.github+json'}});
+      const r=await fetch(fn(path),{signal:c.signal,headers:apiHeaders()});
       clearTimeout(t);
       if(!r.ok)throw new Error('HTTP '+r.status);
       return r;
@@ -550,7 +653,7 @@ async function fetchSerial(list,path,timeout){
 
 async function searchReposAll(){
   const path=`/search/repositories?q=${encodeURIComponent(CFG.searchQ)}&sort=stars&order=desc&per_page=${CFG.searchLimit}`;
-  const r=await fetchSerial(SEARCH,path,5000);
+  const r=await fetchSerial(SEARCH,path,6000);
   const d=await r.json();
   const items=Array.isArray(d.items)?d.items:[];
   return items.map((r,i)=>{
@@ -621,7 +724,6 @@ function setBusy(b){
   if(dr)dr.disabled=b;
 }
 
-/* 全量搜索 + 加载：首次打开 / 午夜 / 手动刷新用 */
 async function refreshAll(){
   if(busy)return;
   busy=true;setBusy(true);
@@ -633,7 +735,6 @@ async function refreshAll(){
       status.innerHTML=prev;
       return;
     }
-    /* 尽量保留已有 release，避免重复请求 */
     const oldMap=new Map(projs.map(p=>[p.repo,p]));
     projs=list.map(np=>{
       const op=oldMap.get(np.repo);
@@ -698,6 +799,16 @@ function setupAccel(a){
   accelURL(raw).then(best=>{accelResolved.set(raw,best);a.href=best});
 }
 
+/* ============ 主 APK 选择 ============ */
+function pickApk(p){
+  const apk=(p.release?p.release.assets:[]).filter(a=>a.apk&&a.url);
+  if(!apk.length)return null;
+  return apk.find(x=>/universal/i.test(x.name))
+      || apk.find(x=>/arm64|arm64-v8a/i.test(x.name))
+      || apk.find(x=>/armeabi|arm/i.test(x.name))
+      || apk[0];
+}
+
 /* ============ 渲染 ============ */
 function meta(p){
   let h='';
@@ -707,9 +818,8 @@ function meta(p){
     h+=`<span class="tag v">v${esc(v)}</span>`;
     if(p.release.pre)h+='<span class="tag pre">测试版</span>';
     if(p.release.at)h+=`<span class="tag d">${relTime(p.release.at)}</span>`;
-    const apk=p.release.assets.filter(a=>a.apk);
-    const tot=apk.reduce((s,a)=>s+(a.size||0),0);
-    if(tot)h+=`<span class="tag">APK ${size(tot)}</span>`;
+    const main=pickApk(p);
+    if(main&&main.size)h+=`<span class="tag">APK ${size(main.size)}</span>`;
   }else if(p.fail)h+='<span class="tag fail" data-a="retry">版本加载失败 · 点此重试</span>';
   else if(p.empty)h+='<span class="tag load">暂无发行版</span>';
   else h+='<span class="tag load">版本信息加载中…</span>';
@@ -717,10 +827,9 @@ function meta(p){
 }
 function actions(p){
   let h='';
-  const apk=p.release?p.release.assets.filter(a=>a.apk&&a.url):[];
-  if(apk.length){
-    const a=apk.find(x=>/universal/i.test(x.name))||apk.find(x=>/arm64/i.test(x.name))||apk[0];
-    h+=`<a class="btn filled sm dl-link" href="${esc(a.url)}" data-rawurl="${esc(a.url)}" target="_blank" rel="noopener">⬇ 下载</a>`;
+  const main=pickApk(p);
+  if(main){
+    h+=`<a class="btn filled sm dl-link" href="${esc(main.url)}" data-rawurl="${esc(main.url)}" target="_blank" rel="noopener">⬇ 下载</a>`;
     h+=`<button class="btn tonal sm" data-a="detail">详情</button>`;
   }else{
     h+=`<button class="btn filled sm" data-a="detail">详情</button>`;
@@ -760,8 +869,14 @@ function makeCard(p,cls,inner){
   c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(p)}});
   c.innerHTML=inner;bind(c,p);return c;
 }
+
 function renderFeatured(){
-  const list=projs.filter(p=>p.featured);
+  let list=projs.filter(p=>p.featured&&pickApk(p));
+  if(list.length<3){
+    const used=new Set(list.map(p=>p.repo));
+    const fill=projs.filter(p=>pickApk(p)&&!used.has(p.repo)).slice(0,8-list.length);
+    list=list.concat(fill);
+  }
   const el=$('featured');el.innerHTML='';
   if(!list.length){$('secFeatured').style.display='none';return}
   $('secFeatured').style.display='';
@@ -779,8 +894,9 @@ function renderFeatured(){
     el.appendChild(c);
   });
 }
+
 function renderRecent(){
-  const list=[...projs].filter(p=>p.release&&p.release.at)
+  const list=[...projs].filter(p=>p.release&&p.release.at&&pickApk(p))
     .sort((a,b)=>new Date(b.release.at)-new Date(a.release.at)).slice(0,10);
   const el=$('recent');el.innerHTML='';
   if(!list.length){$('secRecent').style.display='none';return}
@@ -793,6 +909,7 @@ function renderRecent(){
     el.appendChild(c);
   });
 }
+
 let sectionTimer=null;
 function scheduleSections(){
   clearTimeout(sectionTimer);
@@ -804,9 +921,11 @@ function scheduleSections(){
     f.scrollLeft=fl;r.scrollLeft=rl;
   },250);
 }
+
 function emptyInto(container,t,s){
   container.innerHTML=`<div class="state"><div class="ico">🔍</div><div class="txt">${esc(t)}</div><div class="sub">${esc(s)}</div></div>`;
 }
+
 function renderHome(){
   const q=state.q;
   if(q){
@@ -834,6 +953,7 @@ function renderHome(){
     grid.appendChild(c);
   });
 }
+
 function renderGames(){
   const q=state.q;
   const list=projs.filter(p=>p.category==='游戏'&&matches(p,q));
@@ -856,6 +976,7 @@ function renderGames(){
     g.appendChild(c);
   });
 }
+
 function renderMe(){
   $('note').textContent=NOTE;
   const cl=$('clist');
@@ -869,11 +990,13 @@ function renderMe(){
   }
   renderGhCard();
 }
+
 function render(){
   if(state.tab==='home')renderHome();
   else if(state.tab==='games')renderGames();
   else renderMe();
 }
+
 function setTab(t){
   if(state.tab===t){if(t==='me')updateTopAvatar();return}
   state.tab=t;
@@ -1021,7 +1144,6 @@ $('drefresh').addEventListener('click',()=>{if(busy)return;refreshAll()});
 /* ============ 启动 ============ */
 const cached=getCache();
 if(cached){
-  /* 有缓存：直接渲染，不主动请求 */
   projs=cached.projects.slice();
   sortProjs();
   count.textContent=`共 ${projs.length} 个应用`;
@@ -1031,7 +1153,6 @@ if(cached){
   scheduleMidnight();
   refreshGhAuth();
 }else{
-  /* 首次打开：全量搜索 + 加载 release */
   updateTopAvatar();
   refreshAll().finally(()=>{
     scheduleMidnight();
