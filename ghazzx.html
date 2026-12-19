@@ -96,6 +96,7 @@ body.lock{overflow:hidden}
 .pre{background:#FFF0C4;color:#6E4F00}
 .fail{background:#F9DEDC;color:#8C1D18;cursor:pointer}
 .load{background:var(--bg3);color:var(--fg2)}
+.star{background:#FFF7DB;color:#6E4F00}
 .actions{display:flex;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
 .state{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 24px;text-align:center;gap:14px;color:var(--fg2)}
 .state .ico{font-size:52px;opacity:.7;animation:float 3s ease-in-out infinite}
@@ -248,7 +249,7 @@ body.lock{overflow:hidden}
         <div class="list" id="clist"></div>
       </div>
       <div class="drow">
-        <button class="btn filled sm" id="drefresh">⟳ 立即刷新目录与版本</button>
+        <button class="btn filled sm" id="drefresh">⟳ 立即刷新</button>
       </div>
     </div>
   </main>
@@ -313,44 +314,29 @@ body.lock{overflow:hidden}
 
 const CFG={
   ck:'apk_store_v1',
-  catk:'apk_store_catalog_v1',
   rel:4000,relConc:2,relRetry:2,
   pull:70,
-  probe:1800
+  probe:1800,
+  searchQ:'android apk in:name,description',
+  searchLimit:60
 };
 
-const CATALOG_URLS=[
-  'https://raw.githubusercontent.com/y99956179-max/1111/main/apps.json',
-  'https://cdn.jsdelivr.net/gh/y99956179-max/1111@main/apps.json',
-  'https://gh-proxy.com/https://raw.githubusercontent.com/y99956179-max/1111/main/apps.json',
-  'https://gh-proxy.cn/github/https://raw.githubusercontent.com/y99956179-max/1111/main/apps.json',
-];
-
-const BUILTIN_APPS=[
-  {repo:'2dust/v2rayNG',name:'v2rayNG',category:'网络',featured:true,desc:'基于 V2Ray 的 Android 代理客户端，支持 VMess、VLESS、Trojan 等多种协议。'},
-  {repo:'MetaCubeX/ClashMetaForAndroid',name:'Clash Meta',category:'网络',featured:true,desc:'基于 Clash Meta 内核的 Android 代理客户端，支持规则分流与多种协议。'},
-  {repo:'hiddify/hiddify-app',name:'Hiddify',category:'网络',desc:'多协议代理客户端，支持 Sing-box 内核与订阅导入。'},
-  {repo:'TeamNewPipe/NewPipe',name:'NewPipe',category:'影音',featured:true,desc:'轻量级开源 YouTube 客户端，支持后台播放与本地播放列表。'},
-  {repo:'libre-tube/LibreTube',name:'LibreTube',category:'影音',desc:'开源的 YouTube 前端，注重隐私与简洁体验。'},
-  {repo:'jellyfin/jellyfin-android',name:'Jellyfin',category:'影音',desc:'自托管媒体服务器 Jellyfin 的 Android 客户端。'},
-  {repo:'termux/termux-app',name:'Termux',category:'工具',featured:true,desc:'Android 终端模拟器与 Linux 环境，支持包管理器。'},
-  {repo:'samolego/Canta',name:'Canta',category:'工具',desc:'无需 Root 卸载系统应用与预装软件，支持多用户。'},
-  {repo:'d4rken-org/sdmaid-se',name:'SD Maid SE',category:'工具',desc:'强大的 Android 系统清理与存储管理工具。'},
-  {repo:'Kunzisoft/KeePassDX',name:'KeePassDX',category:'安全',featured:true,desc:'开源密码管理器，兼容 KeePass 数据库格式。'},
-  {repo:'NeoApplications/Neo-Store',name:'Neo Store',category:'应用商店',desc:'现代化 F-Droid 客户端，支持多仓库与自动更新。'},
-  {repo:'yairm210/Unciv',name:'Unciv',category:'游戏',desc:'开源的《文明》类回合制策略游戏，支持模组。'},
-];
-
-let APPS=[...BUILTIN_APPS];
+let APPS=[];
 
 const CAT_ORDER=['网络','影音','工具','安全','游戏','应用商店','其他'];
 
-const NOTE='欢迎使用莺光 Store！首次打开会获取全部应用的最新安装包信息并缓存，之后打开直接使用缓存，等到午夜自动刷新一次。下载自动走加速镜像，点击卡片查看全部发行文件。想反馈或交流，直接点击下方联系。';
+const NOTE='欢迎使用莺光 Store！每次打开会先用本地缓存的软件目录，首次打开或每天午夜会自动从 GitHub 搜索所有带 APK 的仓库并刷新版本信息。点击卡片查看全部安装文件，下载自动走加速镜像。想反馈或交流，直接点击下方联系。';
 const CONTACTS=[
   {i:'📺',l:'哔哩哔哩',v:'点击前往作者主页',u:'https://b23.tv/ow5P0DI'},
   {i:'🎬',l:'AcFun',v:'点击前往作者主页',u:'https://m.acfun.cn/upPage/78533677?sid=c4f8fd8542160c12'},
   {i:'💬',l:'QQ 群',v:'点击加入作者群聊',u:'https://qun.qq.com/universal-share/share?ac=1&authKey=mWxOhVrKcAlyVeU5Bg4w2OIQMA4GRTDFVXdT1A9cIGilW%2FYM1gaZsr0MOfrvETl7&busi_data=eyJncm91cENvZGUiOiIxMTI5NTUxNjgyIiwidG9rZW4iOiJoYXQ4WDBab0VWSXU1ZHl0WkM0d2dPbDJSbC9TSUZ5WFI5SjV2NGpSQU9GNlp0ZUpnSmdxQWhOQjNNN0dpSGdXIiwidWluIjoiMjY2NTU0ODg4NSJ9&data=opfow54m_dSUQoQygulThvWHXRDsijEeWnhMM1lo7XkBmGR64xIoDRltWMdkWH3snEHIOExhxGgW2ZanZSlpLg&svctype=4&tempid=h5_group_info'},
   {i:'💻',l:'开源仓库',v:'莺光 Store · GitHub',u:'https://github.com/y99956179-max/1111'},
+];
+const SEARCH=[
+  p=>`https://gh-proxy.cn/github/https://api.github.com${p}`,
+  p=>`https://ghfile.geekertao.top/https://api.github.com${p}`,
+  p=>`https://gh-proxy.com/https://api.github.com${p}`,
+  p=>`https://api.github.com${p}`,
 ];
 const REL=[
   p=>`https://gh-proxy.com/https://api.github.com${p}`,
@@ -376,6 +362,7 @@ const state={tab:'home',q:''};
 const esc=s=>s?String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])):'';
 const escSel=s=>window.CSS&&CSS.escape?CSS.escape(String(s)):String(s).replace(/["\\]/g,'\\$&');
 const size=b=>!b||b<=0?'':b>=1048576?(b/1048576).toFixed(1)+' MB':b>=1024?(b/1024|0)+' KB':b+' B';
+const num=n=>n>=1000?(n/1000).toFixed(1)+'k':''+n;
 const relTime=iso=>{
   if(!iso)return '未知';
   const t=new Date(iso).getTime();if(isNaN(t))return '未知';
@@ -400,68 +387,17 @@ function iconTag(p,cls,px){
   return `<div class="${cls}" style="${iconStyle(p.name)}"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async" data-fb="${esc(init)}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb||'?'))"></div>`;
 }
 
-/* ============ 远程目录 ============ */
-function normalizeApps(arr){
-  if(!Array.isArray(arr))return [];
-  const out=[],seen=new Set();
-  for(const a of arr){
-    if(!a||typeof a!=='object')continue;
-    const repo=String(a.repo||'').trim();
-    if(!/^[\w.-]+\/[\w.-]+$/.test(repo))continue;
-    if(seen.has(repo))continue;
-    seen.add(repo);
-    const [owner,repoName]=repo.split('/');
-    out.push({
-      repo,
-      name:String(a.name||repoName).trim()||repoName,
-      category:String(a.category||'其他').trim()||'其他',
-      desc:String(a.desc||'暂无描述').trim()||'暂无描述',
-      featured:!!a.featured,
-    });
-  }
-  return out;
-}
-
-function getCatalogCache(){
-  try{
-    const d=JSON.parse(localStorage.getItem(CFG.catk)||'null');
-    return d&&Array.isArray(d.apps)&&d.apps.length?d:null;
-  }catch(e){return null}
-}
-function setCatalogCache(apps){
-  try{localStorage.setItem(CFG.catk,JSON.stringify({ts:Date.now(),apps}))}catch(e){}
-}
-
-async function fetchCatalog(){
-  for(const u of CATALOG_URLS){
-    const c=new AbortController();
-    const t=setTimeout(()=>c.abort(),4000);
-    try{
-      const r=await fetch(u,{signal:c.signal,cache:'no-cache'});
-      clearTimeout(t);
-      if(!r.ok)continue;
-      const d=await r.json();
-      const apps=normalizeApps(Array.isArray(d)?d:d.apps);
-      if(apps.length)return apps;
-    }catch(e){clearTimeout(t)}
-  }
-  return null;
-}
-
-async function refreshCatalog(silent){
-  const remote=await fetchCatalog();
-  if(!remote)return false;
-  const curKey=APPS.map(a=>a.repo).join(',');
-  const newKey=remote.map(a=>a.repo).join(',');
-  const changed=curKey!==newKey;
-  APPS=remote;
-  setCatalogCache(remote);
-  if(changed){
-    rebuildProjs();
-    count.textContent=`共 ${projs.length} 个应用`;
-    render();
-  }
-  return changed;
+/* 根据仓库信息推断分类 */
+function inferCategory(r){
+  const topics=(r.topics||[]).join(' ').toLowerCase();
+  const text=((r.name||'')+' '+(r.description||'')+' '+topics).toLowerCase();
+  if(/vpn|proxy|shadowsocks|wireguard|clash|v2ray|trojan|翻墙|代理/.test(text))return '网络';
+  if(/game|roguelike|puzzle|rpg|mmorpg|platformer|游戏/.test(text))return '游戏';
+  if(/f-droid|app store|应用商店|android market/.test(text))return '应用商店';
+  if(/password|vault|keeper|encrypt|crypto|密码|加密|安全/.test(text))return '安全';
+  if(/youtube|video player|music|audio|podcast|stream|影音|播放/.test(text))return '影音';
+  if(/terminal|shell|file manager|cleaner|utility|工具|终端|清理/.test(text))return '工具';
+  return '其他';
 }
 
 /* ============ GitHub 登录 ============ */
@@ -578,51 +514,26 @@ async function refreshGhAuth(){
   if(state.tab==='me')renderGhCard();
 }
 
-/* ============ 缓存与项目构建 ============ */
-const getCache=()=>{try{const d=JSON.parse(localStorage.getItem(CFG.ck));return d&&Array.isArray(d.projects)&&d.ts?d:null}catch(e){return null}};
+/* ============ 缓存 ============ */
+const getCache=()=>{try{const d=JSON.parse(localStorage.getItem(CFG.ck));return d&&Array.isArray(d.projects)&&d.projects.length&&d.ts?d:null}catch(e){return null}};
 let saveTimer=null;
 function setCache(){
   try{
     localStorage.setItem(CFG.ck,JSON.stringify({
       ts:Date.now(),
-      projects:projs.map(p=>({repo:p.repo,release:p.release,empty:!!p.empty,fail:!!p.fail}))
+      projects:projs.map(p=>({
+        repo:p.repo,fullName:p.fullName,owner:p.owner,
+        name:p.name,category:p.category,desc:p.desc,
+        url:p.url,stars:p.stars||0,featured:!!p.featured,
+        release:p.release,empty:!!p.empty,fail:!!p.fail
+      }))
     }));
   }catch(e){}
 }
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(setCache,500)}
-function sortProjs(){projs.sort((a,b)=>catIndex(a.category)-catIndex(b.category))}
+function sortProjs(){projs.sort((a,b)=>catIndex(a.category)-catIndex(b.category)||(b.stars||0)-(a.stars||0))}
 
-function buildProjs(apps,oldList){
-  const cached=getCache();
-  const cmap=new Map((cached?.projects||[]).map(x=>[x.repo,x]));
-  const omap=new Map((oldList||[]).map(x=>[x.repo,x]));
-  return apps.map(a=>{
-    const [owner,repoName]=a.repo.split('/');
-    const c=cmap.get(a.repo),o=omap.get(a.repo);
-    return {
-      repo:a.repo,fullName:a.repo,owner,
-      name:a.name||repoName,
-      category:a.category||'其他',
-      desc:a.desc||'暂无描述',
-      url:`https://github.com/${a.repo}`,
-      featured:!!a.featured,
-      release:(o&&o.release)||c?.release||null,
-      empty:o?!!o.empty:!!c?.empty,
-      fail:o?!!o.fail:!!c?.fail,
-    };
-  });
-}
-function rebuildProjs(){projs=buildProjs(APPS,projs);sortProjs()}
-function initProjs(){
-  const cat=getCatalogCache();
-  if(cat){APPS=normalizeApps(cat.apps);}
-  const cached=getCache();
-  projs=buildProjs(APPS,[]);
-  sortProjs();
-  return cached;
-}
-
-/* ============ Release 加载 ============ */
+/* ============ 搜索 & 加载 ============ */
 async function fetchSerial(list,path,timeout){
   const errs=[];
   for(const fn of list){
@@ -635,6 +546,28 @@ async function fetchSerial(list,path,timeout){
     }catch(e){clearTimeout(t);errs.push(e.message)}
   }
   throw new Error(errs.join('；'));
+}
+
+async function searchReposAll(){
+  const path=`/search/repositories?q=${encodeURIComponent(CFG.searchQ)}&sort=stars&order=desc&per_page=${CFG.searchLimit}`;
+  const r=await fetchSerial(SEARCH,path,5000);
+  const d=await r.json();
+  const items=Array.isArray(d.items)?d.items:[];
+  return items.map((r,i)=>{
+    const [owner,repoName]=(r.full_name||'').split('/');
+    return {
+      repo:r.full_name||'',
+      fullName:r.full_name||'',
+      owner:owner||'',
+      name:r.name||repoName||'',
+      category:inferCategory(r),
+      desc:r.description||'暂无描述',
+      url:r.html_url||`https://github.com/${r.full_name||''}`,
+      stars:r.stargazers_count||0,
+      featured:i<8,
+      release:null,empty:false,fail:false
+    };
+  }).filter(p=>p.repo);
 }
 
 async function loadRelease(p,force){
@@ -688,35 +621,51 @@ function setBusy(b){
   if(dr)dr.disabled=b;
 }
 
-async function load(force){
+/* 全量搜索 + 加载：首次打开 / 午夜 / 手动刷新用 */
+async function refreshAll(){
   if(busy)return;
   busy=true;setBusy(true);
   const prev=status.innerHTML;
-  status.innerHTML='<span class="spin">⟳</span> 正在更新版本信息…';
+  status.innerHTML='<span class="spin">⟳</span> 正在搜索 GitHub 上的 APK 软件…';
   try{
-    await loadAll(force);
+    const list=await searchReposAll();
+    if(!list.length){
+      status.innerHTML=prev;
+      return;
+    }
+    /* 尽量保留已有 release，避免重复请求 */
+    const oldMap=new Map(projs.map(p=>[p.repo,p]));
+    projs=list.map(np=>{
+      const op=oldMap.get(np.repo);
+      if(op){
+        np.release=op.release||null;
+        np.empty=!!op.empty;
+        np.fail=!!op.fail;
+      }
+      return np;
+    });
+    sortProjs();
+    count.textContent=`共 ${projs.length} 个应用`;
+    status.innerHTML='正在获取版本信息…';
+    render();
+    await loadAll(false);
+    setCache();
     status.innerHTML=`最后更新：<strong>${stTime(Date.now())}</strong>`;
   }catch(e){
-    console.warn(e);
-    status.innerHTML=prev;
+    console.error(e);
+    status.innerHTML=prev||'刷新失败';
   }finally{
     busy=false;setBusy(false);
   }
 }
 
-/* 午夜自动刷新：到点后刷新目录 + 全部 release，再排下一次 */
 function scheduleMidnight(){
   const now=new Date();
   const mid=new Date(now);mid.setHours(24,0,0,0);
   const ms=mid-now;
   setTimeout(()=>{
-    const run=async()=>{
-      if(busy){setTimeout(run,60000);return}
-      try{await refreshCatalog(true)}catch(e){console.warn('midnight catalog',e)}
-      await load(true);
-      scheduleMidnight();
-    };
-    run();
+    if(busy)setTimeout(()=>{refreshAll().finally(scheduleMidnight)},60000);
+    else refreshAll().finally(scheduleMidnight);
   },ms);
 }
 
@@ -752,6 +701,7 @@ function setupAccel(a){
 /* ============ 渲染 ============ */
 function meta(p){
   let h='';
+  if(p.stars)h+=`<span class="tag star">★ ${num(p.stars)}</span>`;
   if(p.release){
     const v=(p.release.tag||'').replace(/^v/i,'')||'最新';
     h+=`<span class="tag v">v${esc(v)}</span>`;
@@ -1007,7 +957,7 @@ document.addEventListener('touchend',()=>{
   pulling=false;
   if(pr&&!busy){
     pullBusy();
-    setTimeout(()=>refreshCatalog(true).then(()=>load(true)).finally(()=>setTimeout(pullHide,300)),120);
+    setTimeout(()=>refreshAll().finally(()=>setTimeout(pullHide,300)),120);
   }else pullHide();
   pd=0;pr=false;
 });
@@ -1032,7 +982,7 @@ document.addEventListener('mouseup',e=>{
   const dy=e.clientY-my;my=null;
   if(dy>=CFG.pull&&!busy){
     pullBusy();
-    setTimeout(()=>refreshCatalog(true).then(()=>load(true)).finally(()=>setTimeout(pullHide,300)),120);
+    setTimeout(()=>refreshAll().finally(()=>setTimeout(pullHide,300)),120);
   }else if(pull.classList.contains('on'))pullHide();
 });
 
@@ -1065,34 +1015,29 @@ $('search').addEventListener('input',e=>{
   searchTimer=setTimeout(()=>{state.q=e.target.value.trim().toLowerCase();render()},160);
 });
 
-async function manualRefresh(){
-  if(busy)return;
-  await refreshCatalog(true);
-  load(true);
-}
-$('refreshBtn').addEventListener('click',manualRefresh);
-$('drefresh').addEventListener('click',manualRefresh);
+$('refreshBtn').addEventListener('click',()=>{if(busy)return;refreshAll()});
+$('drefresh').addEventListener('click',()=>{if(busy)return;refreshAll()});
 
 /* ============ 启动 ============ */
-const cached=initProjs();
-count.textContent=`共 ${projs.length} 个应用`;
-updateTopAvatar();
-render();
-
+const cached=getCache();
 if(cached){
-  /* 已有缓存：直接用，不自动请求任何接口，等午夜定时刷新 */
-  status.innerHTML=`最后更新：<strong>${stTime(cached.ts)}</strong> · 午夜自动刷新`;
+  /* 有缓存：直接渲染，不主动请求 */
+  projs=cached.projects.slice();
+  sortProjs();
+  count.textContent=`共 ${projs.length} 个应用`;
+  status.innerHTML=`最后更新：<strong>${stTime(cached.ts)}</strong>`;
+  render();
+  updateTopAvatar();
+  scheduleMidnight();
+  refreshGhAuth();
 }else{
-  /* 首次打开（本地无缓存）：拉取应用目录 + 全部应用的最新 release */
-  status.innerHTML='<span class="spin">⟳</span> 首次加载中，正在获取全部应用信息…';
-  (async()=>{
-    try{await refreshCatalog(true)}catch(e){console.warn('catalog refresh',e)}
-    await load(true);
-  })();
+  /* 首次打开：全量搜索 + 加载 release */
+  updateTopAvatar();
+  refreshAll().finally(()=>{
+    scheduleMidnight();
+    refreshGhAuth();
+  });
 }
-
-scheduleMidnight();
-refreshGhAuth();
 })();
 </script>
 </body>
