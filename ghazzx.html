@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>莺光 Store</title>
-<link rel="preconnect" href="https://gh-proxy.cn" crossorigin>
+<link rel="preconnect" href="https://gh-proxy.com" crossorigin>
 <style>
 :root{
   --p:#6750A4;--on-p:#fff;--pc:#EADDFF;--on-pc:#21005D;
@@ -317,7 +317,7 @@ main{width:100%;max-width:100%;overflow-x:hidden}
 const CFG={
   ck:'apk_store_v3',
   ik:'apk_store_icons_v1',
-  rel:4000,relConc:3,relRetry:2,
+  rel:5000,relConc:3,relRetry:2,
   pull:70,
   probe:1800,
   searchQ:'android apk in:name,description',
@@ -335,24 +335,20 @@ const CONTACTS=[
   {i:'💬',l:'QQ 群',v:'点击加入作者群聊',u:'https://qun.qq.com/universal-share/share?ac=1&authKey=mWxOhVrKcAlyVeU5Bg4w2OIQMA4GRTDFVXdT1A9cIGilW%2FYM1gaZsr0MOfrvETl7&busi_data=eyJncm91cENvZGUiOiIxMTI5NTUxNjgyIiwidG9rZW4iOiJoYXQ4WDBab0VWSXU1ZHl0WkM0d2dPbDJSbC9TSUZ5WFI5SjV2NGpSQU9GNlp0ZUpnSmdxQWhOQjNNN0dpSGdXIiwidWluIjoiMjY2NTU0ODg4NSJ9&data=opfow54m_dSUQoQygulThvWHXRDsijEeWnhMM1lo7XkBmGR64xIoDRltWMdkWH3snEHIOExhxGgW2ZanZSlpLg&svctype=4&tempid=h5_group_info'},
   {i:'💻',l:'开源仓库',v:'莺光 Store · GitHub',u:'https://github.com/y99956179-max/1111'},
 ];
-const SEARCH=[
-  p=>`https://gh-proxy.cn/github/https://api.github.com${p}`,
-  p=>`https://ghfile.geekertao.top/https://api.github.com${p}`,
-  p=>`https://gh-proxy.com/https://api.github.com${p}`,
+/* 已移除失效率超限的 ghfile.geekertao.top */
+const API_PROXIES=[
   p=>`https://api.github.com${p}`,
-];
-const REL=[
   p=>`https://gh-proxy.com/https://api.github.com${p}`,
+  p=>`https://ghfast.top/https://api.github.com${p}`,
+  p=>`https://ghproxy.net/https://api.github.com${p}`,
   p=>`https://gh-proxy.cn/github/https://api.github.com${p}`,
-  p=>`https://ghfile.geekertao.top/https://api.github.com${p}`,
-  p=>`https://api.github.com${p}`,
 ];
 const DL_MIRRORS=[
   u=>`https://gh-proxy.com/${u}`,
-  u=>`https://gh-proxy.cn/github/${u}`,
-  u=>`https://ghfile.geekertao.top/${u}`,
   u=>`https://ghfast.top/${u}`,
   u=>`https://ghproxy.net/${u}`,
+  u=>`https://gh-proxy.cn/github/${u}`,
+  u=>`https://mirror.ghproxy.com/${u}`,
 ];
 
 const $=id=>document.getElementById(id);
@@ -385,11 +381,11 @@ function iconStyle(name){
 }
 function initialOf(name){return ([...name][0]||'?').toUpperCase()}
 
-/* ============ 图标解析：优先项目自身图标 ============ */
+/* ============ 图标解析 ============ */
 const iconCache=new Map();
 try{
   const raw=JSON.parse(localStorage.getItem(CFG.ik)||'[]');
-  if(Array.isArray(raw))raw.forEach(([k,v])=>{if(k&&v&&v.u)iconCache.set(k,v)});
+  if(Array.isArray(raw))raw.forEach(([k,v])=>{if(k&&v&&v.u&&!/geekertao/.test(v.u))iconCache.set(k,v)});
 }catch(e){}
 const iconFailed=new Set();
 let iconSaveTimer=null;
@@ -412,7 +408,7 @@ function getCachedIcon(repo){
 function iconCandidates(p){
   const repo=p.fullName||p.repo;
   const owner=p.owner||repo.split('/')[0];
-  const proxy=`https://gh-proxy.com/https://raw.githubusercontent.com/${repo}/HEAD/`;
+  const raw=`https://raw.githubusercontent.com/${repo}/HEAD/`;
   const paths=[
     'fastlane/metadata/android/en-US/images/icon.png',
     'app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',
@@ -421,7 +417,23 @@ function iconCandidates(p){
     'icon.png',
     'logo.png'
   ];
-  const list=paths.map(path=>proxy+path);
+  const rawMirrors=[
+    u=>`https://gh-proxy.com/${u}`,
+    u=>`https://ghfast.top/${u}`,
+    u=>`https://gh-proxy.cn/github/${u}`,
+    u=>`https://ghproxy.net/${u}`,
+    u=>u,
+  ];
+  const list=[];
+  /* 前两个关键路径走前三个镜像 */
+  for(const path of paths.slice(0,2)){
+    for(const m of rawMirrors.slice(0,3)){
+      list.push(m(raw+path));
+    }
+  }
+  for(const path of paths.slice(2)){
+    list.push(rawMirrors[0](raw+path));
+  }
   list.push(`https://opengraph.githubassets.com/1/${repo}`);
   list.push(`https://github.com/${encodeURIComponent(owner)}.png?size=128`);
   return list;
@@ -517,6 +529,8 @@ const GH={
     if(r.status===401)throw new Error('Token 无效或已过期');
     if(r.status===403)throw new Error('请求过于频繁或被拒绝（HTTP 403）');
     if(!r.ok)throw new Error('验证失败（HTTP '+r.status+'）');
+    const ct=r.headers.get('content-type')||'';
+    if(!ct.includes('json'))throw new Error('返回内容异常');
     return await r.json();
   }
 };
@@ -636,25 +650,53 @@ function setCache(){
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(setCache,500)}
 function sortProjs(){projs.sort((a,b)=>catIndex(a.category)-catIndex(b.category)||(b.stars||0)-(a.stars||0))}
 
-/* ============ API ============ */
-async function fetchSerial(list,path,timeout){
+/* ============ 安全 JSON 请求：自动跳过 1027 HTML 错误页 ============ */
+async function fetchJsonAny(providers,path,timeout,validator){
   const errs=[];
-  for(const fn of list){
-    const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);
-    try{
-      const r=await fetch(fn(path),{signal:c.signal,headers:apiHeaders()});
-      clearTimeout(t);
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      return r;
-    }catch(e){clearTimeout(t);errs.push(e.message)}
-  }
-  throw new Error(errs.join('；'));
+  let winner=null;
+  await new Promise(resolve=>{
+    let pending=providers.length;
+    const ctrls=[];
+    let done=false;
+    const finish=()=>{
+      if(done)return;
+      done=true;
+      ctrls.forEach(c=>{try{c.abort()}catch(e){}});
+      resolve();
+    };
+    providers.forEach(fn=>{
+      const c=new AbortController();
+      ctrls.push(c);
+      const t=setTimeout(()=>{c.abort();errs.push('timeout')},timeout);
+      fetch(fn(path),{signal:c.signal,headers:apiHeaders(),cache:'no-cache'})
+        .then(async r=>{
+          if(!r.ok)throw new Error('HTTP '+r.status);
+          const ct=(r.headers.get('content-type')||'').toLowerCase();
+          const txt=await r.text();
+          if(ct.includes('text/html')||/^\s*<!doctype html/i.test(txt)||/^\s*<html/i.test(txt)){
+            throw new Error('HTML错误页');
+          }
+          let data;
+          try{data=JSON.parse(txt)}catch(e){throw new Error('JSON解析失败')}
+          if(validator&&!validator(data))throw new Error('数据结构异常');
+          if(!winner){winner=data;finish()}
+        })
+        .catch(e=>{errs.push(e.message||'fetch error')})
+        .finally(()=>{
+          clearTimeout(t);
+          pending--;
+          if(pending<=0&&!winner)finish();
+        });
+    });
+  });
+  if(winner!==null)return winner;
+  throw new Error(errs.join('；')||'请求失败');
 }
 
+/* ============ API ============ */
 async function searchReposAll(){
   const path=`/search/repositories?q=${encodeURIComponent(CFG.searchQ)}&sort=stars&order=desc&per_page=${CFG.searchLimit}`;
-  const r=await fetchSerial(SEARCH,path,6000);
-  const d=await r.json();
+  const d=await fetchJsonAny(API_PROXIES,path,6500,data=>data&&Array.isArray(data.items));
   const items=Array.isArray(d.items)?d.items:[];
   return items.map((r,i)=>{
     const [owner,repoName]=(r.full_name||'').split('/');
@@ -679,9 +721,8 @@ async function loadRelease(p,force){
   p._loading=(async()=>{
     for(let i=0;i<=CFG.relRetry;i++){
       try{
-        const r=await fetchSerial(REL,`/repos/${p.fullName}/releases?per_page=1`,CFG.rel);
-        const list=await r.json();
-        if(!Array.isArray(list)||!list.length){
+        const list=await fetchJsonAny(API_PROXIES,`/repos/${p.fullName}/releases?per_page=1`,CFG.rel,data=>Array.isArray(data));
+        if(!list.length){
           p.release=null;p.empty=true;p.fail=false;
           updateCard(p);scheduleSave();scheduleSections();return;
         }
@@ -699,7 +740,7 @@ async function loadRelease(p,force){
         updateCard(p);scheduleSave();scheduleSections();return;
       }catch(e){
         console.warn(`Release ${p.fullName} (${i+1}/${CFG.relRetry+1}):`,e.message);
-        if(i<CFG.relRetry)await new Promise(r=>setTimeout(r,600*(i+1)));
+        if(i<CFG.relRetry)await new Promise(r=>setTimeout(r,500*(i+1)));
         else{if(!p.release)p.fail=true;updateCard(p);scheduleSave();scheduleSections()}
       }
     }
@@ -741,7 +782,7 @@ async function refreshAll(){
       if(op){
         np.release=op.release||null;
         np.empty=!!op.empty;
-        np.fail=!!op.fail;
+        np.fail=false; /* 重置失败状态，让失败项在刷新时重试 */
       }
       return np;
     });
@@ -770,7 +811,7 @@ function scheduleMidnight(){
   },ms);
 }
 
-/* ============ 镜像加速 ============ */
+/* ============ 下载镜像探测（带 CORS 校验，避免误选 1027 错误页） ============ */
 const accelCache=new Map();
 const accelResolved=new Map();
 function accelURL(raw){
@@ -782,8 +823,17 @@ function accelURL(raw){
       const c=new AbortController();
       const t=setTimeout(()=>{if(!settled){settled=true;res(null)}c.abort()},CFG.probe);
       const t0=performance.now();
-      fetch(u,{mode:'no-cors',cache:'no-store',headers:{Range:'bytes=0-0'},signal:c.signal})
-        .then(()=>{if(!settled){settled=true;clearTimeout(t);c.abort();res({u,ms:performance.now()-t0})}})
+      fetch(u,{method:'GET',mode:'cors',cache:'no-store',headers:{Range:'bytes=0-0'},signal:c.signal})
+        .then(async r=>{
+          if(!settled){
+            settled=true;clearTimeout(t);
+            const ct=(r.headers.get('content-type')||'').toLowerCase();
+            const good=(r.status===206||r.ok)&&!ct.includes('text/html');
+            try{r.body&&r.body.cancel&&r.body.cancel()}catch(e){}
+            c.abort();
+            res(good?{u,ms:performance.now()-t0}:null);
+          }
+        })
         .catch(()=>{if(!settled){settled=true;clearTimeout(t);res(null)}});
     })));
     const ok=results.filter(Boolean).sort((a,b)=>a.ms-b.ms);
